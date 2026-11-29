@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cp7c0kkm68hpq"]
+
+[ext_resource type="PackedScene" uid="uid://dkrksco8jj80r" path="res://Assets/3DModels/bateria/bateria el.fbx" id="1_3odi0"]
+
+[node name="bateria el" unique_id=446256376 instance=ExtResource("1_3odi0")]
+
+[node name="Cube" parent="." index="0" unique_id=521188737]
+transform = Transform3D(90.005455, 0, 0, 0, 149.07954, 0, 0, 0, 212.84793, 0, 2.1, 0)
+
+[node name="Cube_001" parent="." index="1" unique_id=1215448777 groups=["optimized"]]
+process_mode = 1
+physics_interpolation_mode = 2
+transform = Transform3D(90.005455, 0, 0, 0, 149.07954, 0, 0, 0, 212.84793, 0, 2.1, 0)
+visible = false
+
+[node name="Cube_002" parent="." index="2" unique_id=515597917]
+transform = Transform3D(90.005455, 0, 0, 0, 149.07954, 0, 0, 0, 212.84793, 0, 2.1, 0)

@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://7beu6c064ipp"]
+
+[ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="1_33r0b"]
+[ext_resource type="PackedScene" uid="uid://dkeomdaldct" path="res://Src/Scripts/WordOptimizer/worldOptimizer.tscn" id="1_agl3y"]
+[ext_resource type="PackedScene" uid="uid://ddnt8ejdgpvcm" path="res://Assets/3DModels/Backrooms LV2/image_to_stl_com_liminalspace_long.tscn" id="1_pydim"]
+[ext_resource type="PackedScene" uid="uid://dc7jx5p20xj3t" path="res://Assets/3DModels/Elevador/elevador.tscn" id="2_73qf3"]
+[ext_resource type="AudioStream" uid="uid://d2wbrgbj2a6s" path="res://Assets/Sonds/Musics/Chlorine Dreams.wav" id="3_eia0e"]
+[ext_resource type="Script" uid="uid://cixdfqw1dhahk" path="res://Src/Scripts/Elevador/Elevador.gd" id="3_iinre"]
+[ext_resource type="Script" uid="uid://ckww28emneeyt" path="res://Src/Scripts/Elevador/Area_Animation_elevador.gd" id="4_33r0b"]
+[ext_resource type="AudioStream" uid="uid://giuipkgyp3n0" path="res://Assets/Sonds/SFX/SFX_Elevador.wav" id="5_cuhk6"]
+[ext_resource type="PackedScene" uid="uid://dfi0kdh18iuq" path="res://Src/Cenes/Playar/player.tscn" id="6_agl3y"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_agl3y"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_curve = 0.14489052
+sky_energy_multiplier = 0.6
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.5149432, 0.5881974, 0.6860055, 1)
+ground_curve = 0.12553348
+ground_energy_multiplier = 0.0
+use_debanding = false
+
+[sub_resource type="Sky" id="Sky_eia0e"]
+sky_material = SubResource("ProceduralSkyMaterial_agl3y")
+
+[sub_resource type="Environment" id="Environment_asmtm"]
+background_mode = 2
+sky = SubResource("Sky_eia0e")
+glow_enabled = true
+glow_bloom = 1.0
+fog_enabled = true
+fog_sun_scatter = 0.08
+fog_aerial_perspective = 0.4
+adjustment_enabled = true
+adjustment_contrast = 1.25
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eia0e"]
+size = Vector3(0.2758789, 0.59698486, 0.46331787)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_asmtm"]
+size = Vector3(4.3027625, 9.313599, 6.992244)
+
+[node name="Level2" type="Node3D" unique_id=1225903946]
+
+[node name="WorldOptimizer" parent="." unique_id=49371508 node_paths=PackedStringArray("player", "objects_root") instance=ExtResource("1_agl3y")]
+player = NodePath("../player")
+objects_root = NodePath("../ImageToStl_com_liminalspace_long")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=371612189]
+environment = SubResource("Environment_asmtm")
+
+[node name="Enviroment" type="AudioStreamPlayer2D" parent="." unique_id=1248562482]
+process_mode = 3
+script = ExtResource("1_33r0b")
+musicas = Array[AudioStream]([ExtResource("3_eia0e")])
+continuar_ao_terminar = false
+
+[node name="ImageToStl_com_liminalspace_long" parent="." unique_id=69318222 instance=ExtResource("1_pydim")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="Elevador" parent="." unique_id=1135285704 groups=["optimized"] instance=ExtResource("2_73qf3")]
+transform = Transform3D(-1, 0, 5.289078e-08, 0, 0.784, 0, -8.742278e-08, 0, -0.605, 17.16492, 0, -10.335299)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Elevador" unique_id=1162737359 node_paths=PackedStringArray("playar") groups=["pickupable"]]
+transform = Transform3D(1, 0, 1.4210858e-14, 0, 1, 0, -1.4210858e-14, 0, 1, 2.6991348, 4.171847, -3.1793098)
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("3_iinre")
+next_scene = "uid://cao30a72d44pb"
+playar = NodePath("../../player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/StaticBody3D2" unique_id=717334141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14282227, 0.16567999, -0.08139038)
+shape = SubResource("BoxShape3D_eia0e")
+
+[node name="Label3D" type="Label3D" parent="Elevador" unique_id=1828122713 groups=["optimized", "pickupable"]]
+transform = Transform3D(0.9999994, 0, -3.5527137e-14, 0, 1, 0, 0, 0, 1, 2.6656494, 4.851963, -3.2848206)
+billboard = 1
+text = "buton 
+here:"
+
+[node name="Area3D" type="Area3D" parent="Elevador" unique_id=1498930221 node_paths=PackedStringArray("audio")]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("4_33r0b")
+elevador_ativado = true
+"estado_de_animação" = true
+audio = NodePath("../AudioStreamPlayer3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/Area3D" unique_id=856071856]
+transform = Transform3D(0.999997, 0, -1.7763568e-13, 0, 1, 0, -2.842171e-14, 0, 1, 3.007698, 4.8442993, 0.5858383)
+shape = SubResource("BoxShape3D_asmtm")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer2D" parent="Elevador" unique_id=102066490]
+stream = ExtResource("5_cuhk6")
+volume_db = 24.0
+
+[node name="player" parent="." unique_id=1936457795 instance=ExtResource("6_agl3y")]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, 18.047663, 2.043633, -10.393795)
+
+[connection signal="body_entered" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_exited"]

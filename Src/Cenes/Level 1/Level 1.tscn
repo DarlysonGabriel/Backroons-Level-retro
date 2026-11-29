@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://b76qc7manj3ud"]
+
+[ext_resource type="PackedScene" uid="uid://dfi0kdh18iuq" path="res://Src/Cenes/Playar/player.tscn" id="2_scq0w"]
+[ext_resource type="PackedScene" uid="uid://dc7jx5p20xj3t" path="res://Assets/3DModels/Elevador/elevador.tscn" id="4_c0roo"]
+[ext_resource type="Script" uid="uid://cixdfqw1dhahk" path="res://Src/Scripts/Elevador/Elevador.gd" id="5_u8rre"]
+[ext_resource type="PackedScene" uid="uid://8cnopn50da7r" path="res://Assets/3DModels/Backrooms LV1/backrooms_lv_1.tscn" id="6_c0roo"]
+[ext_resource type="AudioStream" uid="uid://giuipkgyp3n0" path="res://Assets/Sonds/SFX/SFX_Elevador.wav" id="6_u8rre"]
+[ext_resource type="Script" uid="uid://ckww28emneeyt" path="res://Src/Scripts/Elevador/Area_Animation_elevador.gd" id="6_y8c84"]
+[ext_resource type="PackedScene" uid="uid://dkeomdaldct" path="res://Src/Scripts/WordOptimizer/worldOptimizer.tscn" id="9_8ux28"]
+[ext_resource type="Texture2D" uid="uid://dl5flbeq3c7un" path="res://Assets/Textures/?.webp" id="9_p470d"]
+[ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="10_grhc7"]
+[ext_resource type="AudioStream" uid="uid://ddkk5wx6x68c" path="res://Assets/Sonds/SFX/SFX_Level_1.wav" id="11_5nei8"]
+[ext_resource type="ArrayOccluder3D" uid="uid://dx5r4f2hbs45q" path="res://Src/Cenes/Level 1/Level 1.occ" id="11_vnq7r"]
+
+[sub_resource type="Environment" id="Environment_p470d"]
+background_energy_multiplier = 0.07
+ambient_light_sky_contribution = 0.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.034857392, 0.044002637, 0.05639039, 1)
+fog_density = 0.5
+fog_sky_affect = 0.0
+fog_depth_curve = 0.21022372
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ux28"]
+size = Vector3(0.2758789, 0.59698486, 0.46331787)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p470d"]
+size = Vector3(4.8897047, 9.313599, 13.550761)
+
+[node name="Level1" type="Node3D" unique_id=2121632722]
+
+[node name="WorldOptimizer" parent="." unique_id=49371508 node_paths=PackedStringArray("player", "objects_root") instance=ExtResource("9_8ux28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -363.574, 0, 0)
+player = NodePath("../player")
+objects_root = NodePath("../Level-1")
+
+[node name="Enviroment" type="AudioStreamPlayer2D" parent="." unique_id=1591795565]
+process_mode = 3
+script = ExtResource("10_grhc7")
+musicas = Array[AudioStream]([ExtResource("11_5nei8")])
+
+[node name="Level-1" parent="." unique_id=1287534888 instance=ExtResource("6_c0roo")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1870597840]
+environment = SubResource("Environment_p470d")
+
+[node name="Elevador" parent="." unique_id=1135285704 groups=["optimized"] instance=ExtResource("4_c0roo")]
+transform = Transform3D(-4.371139e-08, 0, 0.605, 0, 0.784, 0, -1, 0, -2.644539e-08, -252.00473, 0, -133.95825)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Elevador" unique_id=1626108528 node_paths=PackedStringArray("playar") groups=["pickupable"]]
+transform = Transform3D(1, 0, 1.4210858e-14, 0, 1, 0, -1.4210858e-14, 0, 1, 2.6991348, 4.171847, -3.1793098)
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("5_u8rre")
+next_scene = "uid://7beu6c064ipp"
+playar = NodePath("../../player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/StaticBody3D2" unique_id=1265139467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14282227, 0.16567999, -0.08139038)
+shape = SubResource("BoxShape3D_8ux28")
+
+[node name="Label3D" type="Label3D" parent="Elevador" unique_id=330755644 groups=["optimized"]]
+transform = Transform3D(0.9999994, 0, -3.5527137e-14, 0, 1, 0, 0, 0, 1, 2.6656494, 4.851963, -3.2848206)
+billboard = 1
+text = "buton 
+here:"
+
+[node name="Area3D" type="Area3D" parent="Elevador" unique_id=1072127189 node_paths=PackedStringArray("audio")]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("6_y8c84")
+elevador_ativado = true
+"estado_de_animação" = true
+audio = NodePath("../AudioStreamPlayer3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/Area3D" unique_id=1226524978]
+transform = Transform3D(0.999997, 0, -1.7763568e-13, 0, 1, 0, -2.1316282e-14, 0, 1, 3.3011627, 4.8442993, 0.37480164)
+shape = SubResource("BoxShape3D_p470d")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer2D" parent="Elevador" unique_id=1705680202]
+stream = ExtResource("6_u8rre")
+volume_db = 24.0
+
+[node name="player" parent="." unique_id=1936457795 instance=ExtResource("2_scq0w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -252.22183, 1.9435282, -133.35808)
+
+[node name="Lights" type="Node3D" parent="." unique_id=890152055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -363.574, 0, 0)
+
+[node name="L1" type="OmniLight3D" parent="Lights" unique_id=203761500 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.873968, 17.827738, 22.333767)
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.449
+omni_range = 3.5
+omni_attenuation = -0.077
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights/L1" unique_id=671079331 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, -0.0039316756, 0.9999923, 0, -0.9999923, -0.0039316756, -0.22253036, 1.8768005, 0.18416023)
+light_color = Color(1, 0, 0, 1)
+spot_range = 9.5
+spot_attenuation = -1.43
+spot_angle = 39.81464
+spot_angle_attenuation = 4.5947943
+
+[node name="L2" type="OmniLight3D" parent="Lights" unique_id=1303414657 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.873968, 17.827738, -46.844658)
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.449
+omni_range = 3.5
+omni_attenuation = -0.077
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights/L2" unique_id=1452669141 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, -0.0039316756, 0.9999923, 0, -0.9999923, -0.0039316756, -0.22253036, 1.8768005, 0.18416023)
+light_color = Color(1, 0, 0, 1)
+spot_range = 9.5
+spot_attenuation = -1.43
+spot_angle = 39.81464
+spot_angle_attenuation = 4.5947943
+
+[node name="L3" type="OmniLight3D" parent="Lights" unique_id=981638992 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.647102, 17.827738, 21.11912)
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.449
+omni_range = 3.5
+omni_attenuation = -0.077
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights/L3" unique_id=1194364775 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, -0.0039316756, 0.9999923, 0, -0.9999923, -0.0039316756, -0.22253036, 1.8768005, 0.18416023)
+light_color = Color(1, 0, 0, 1)
+spot_range = 9.5
+spot_attenuation = -1.43
+spot_angle = 39.81464
+spot_angle_attenuation = 4.5947943
+
+[node name="L4" type="OmniLight3D" parent="Lights" unique_id=235807002 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.647102, 17.827738, -48.632763)
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.449
+omni_range = 3.5
+omni_attenuation = -0.077
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights/L4" unique_id=1612624624 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, -0.0039316756, 0.9999923, 0, -0.9999923, -0.0039316756, -0.22253036, 1.8768005, 0.18416023)
+light_color = Color(1, 0, 0, 1)
+spot_range = 9.5
+spot_attenuation = -1.43
+spot_angle = 39.81464
+spot_angle_attenuation = 4.5947943
+
+[node name="L5" type="OmniLight3D" parent="Lights" unique_id=1590001587 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.214993, 17.827738, -261.59375)
+light_color = Color(1, 0, 0, 1)
+light_energy = 1.449
+omni_range = 4.5
+omni_attenuation = -0.077
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights/L5" unique_id=902452006 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, -0.0039316756, 0.9999923, 0, -0.9999923, -0.0039316756, -0.22253036, 1.8768005, 0.18416023)
+light_color = Color(1, 0, 0, 1)
+spot_range = 9.5
+spot_attenuation = -1.43
+spot_angle = 39.81464
+spot_angle_attenuation = 4.5947943
+
+[node name="Sprite3D" type="Sprite3D" parent="Lights/L5" unique_id=590529299 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5999985, -1.6067753, -1.1419983)
+modulate = Color(1, 0, 0, 1)
+pixel_size = 0.02
+axis = 0
+texture = ExtResource("9_p470d")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Lights/L5" unique_id=431976875 groups=["optimized"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.7137718, -7.387497, -0.66567993)
+modulate = Color(1, 0, 0, 0.7372549)
+pixel_size = 0.02
+axis = 1
+texture = ExtResource("9_p470d")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=41813027]
+visible = false
+occluder = ExtResource("11_vnq7r")
+
+[connection signal="body_entered" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_exited"]

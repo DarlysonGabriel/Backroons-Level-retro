@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://dfi0kdh18iuq"]
+
+[ext_resource type="Script" uid="uid://bo17ykktirqww" path="res://Src/Scripts/Playar/Player.gd" id="1_a7ywf"]
+[ext_resource type="AudioStream" uid="uid://ns883yj8nfqw" path="res://Assets/Sonds/SFX/SFX_Noiser_CRT.wav" id="2_bv1vg"]
+[ext_resource type="Material" uid="uid://cydymjq3lnfnx" path="res://Src/Data/VFX/VFX_Crt.tres" id="3_gydcd"]
+[ext_resource type="Script" uid="uid://ckx5r8b585b6c" path="res://Src/Scripts/Playar/Sistem_Interactive.gd" id="4_otlfr"]
+[ext_resource type="PackedScene" uid="uid://cwp2y4a08xf0g" path="res://Src/Ui/Menu Pause/menu_pause.tscn" id="4_yhfnj"]
+[ext_resource type="Script" uid="uid://cbo5yij305wqv" path="res://Src/Scripts/Debug/D_Fps.gd" id="6_bv1vg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_td1pt"]
+radius = 0.5229492
+height = 3.8139648
+
+[sub_resource type="Animation" id="Animation_qv512"]
+length = 11.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Color:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_64g84"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Color:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jp4th"]
+resource_name = "iniciar"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Color:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_otlfr"]
+_data = {
+&"RESET": SubResource("Animation_qv512"),
+&"fade": SubResource("Animation_64g84"),
+&"iniciar": SubResource("Animation_jp4th")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_eshy8"]
+radius = 0.1
+
+[sub_resource type="Animation" id="Animation_v461j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Video_Type:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_px3ge"]
+resource_name = "Video_Type"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Video_Type:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ny7is"]
+_data = {
+&"RESET": SubResource("Animation_v461j"),
+&"Video_Type": SubResource("Animation_px3ge")
+}
+
+[sub_resource type="Animation" id="Animation_ny7is"]
+resource_name = "Dot"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_0a0nm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_64g84"]
+_data = {
+&"Dot": SubResource("Animation_ny7is"),
+&"RESET": SubResource("Animation_0a0nm")
+}
+
+[node name="player" type="CharacterBody3D" unique_id=1936457795 node_paths=PackedStringArray("som")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_a7ywf")
+som = NodePath("NoiserCRT")
+
+[node name="colisao" type="CollisionShape3D" parent="." unique_id=1317063722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.834, 0.004)
+shape = SubResource("CapsuleShape3D_td1pt")
+
+[node name="NoiserCRT" type="AudioStreamPlayer2D" parent="." unique_id=1173311728]
+process_mode = 3
+stream = ExtResource("2_bv1vg")
+volume_db = 24.0
+autoplay = true
+
+[node name="Pivohorizontal" type="Node3D" parent="." unique_id=1162728326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.792828, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Pivohorizontal" unique_id=1743584203]
+
+[node name="UI" type="CanvasLayer" parent="Pivohorizontal/Camera3D" unique_id=1160081689]
+layer = 10
+
+[node name="HUD_2D" type="Control" parent="Pivohorizontal/Camera3D/UI" unique_id=67391495]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=857722145]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4940476
+anchor_top = 0.46666667
+anchor_right = 0.51309526
+anchor_bottom = 0.5125
+offset_right = -3.0517578e-05
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 21
+text = "."
+metadata/_edit_use_anchors_ = true
+
+[node name="FiltroCRT" type="ColorRect" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=2028617477]
+z_index = 1
+texture_filter = 1
+material = ExtResource("3_gydcd")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="Color" type="ColorRect" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=1531401472]
+modulate = Color(0, 0, 0, 1)
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.08095238
+anchor_top = -0.077083334
+anchor_right = 1.0630952
+anchor_bottom = 1.1333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=1876356313]
+libraries/ = SubResource("AnimationLibrary_otlfr")
+autoplay = &"iniciar"
+
+[node name="menu_pause" parent="Pivohorizontal/Camera3D" unique_id=736009540 instance=ExtResource("4_yhfnj")]
+
+[node name="Point_interact" type="ShapeCast3D" parent="Pivohorizontal/Camera3D" unique_id=41301934]
+shape = SubResource("SphereShape3D_eshy8")
+collision_mask = 4
+script = ExtResource("4_otlfr")
+interaction_distance = 4.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Pivohorizontal/Camera3D" unique_id=1366946577]
+light_color = Color(0.97102517, 0.962254, 0.91646725, 1)
+light_energy = 1.769
+shadow_enabled = true
+shadow_opacity = 0.5
+spot_range = 23.864725
+spot_angle = 58.297573
+
+[node name="HUD_3D" type="Node3D" parent="Pivohorizontal" unique_id=1843363532]
+
+[node name="Data" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=1175536265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.18, -0.266)
+pixel_size = 0.001
+outline_modulate = Color(0, 0, 0, 0)
+text = "??/??/1999
+"
+font_size = 22
+horizontal_alignment = 2
+
+[node name="Video_Type" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=201490977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21844758, 0.14539695, -0.26576477)
+pixel_size = 0.001
+outline_modulate = Color(0, 0, 0, 0)
+text = "NTSC"
+font_size = 22
+horizontal_alignment = 2
+
+[node name="Video_Type_Animation" type="AnimationPlayer" parent="Pivohorizontal/HUD_3D/Video_Type" unique_id=72110628]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ny7is")
+autoplay = &"Video_Type"
+
+[node name="Debug" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=1034050039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27708083, -0.15489697, -0.26576477)
+pixel_size = 0.001
+outline_modulate = Color(0, 0, 0, 0)
+text = "[FPS]"
+font_size = 16
+script = ExtResource("6_bv1vg")
+
+[node name="Rec" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=1447855763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26090574, 0.18, -0.26576477)
+pixel_size = 0.001
+outline_modulate = Color(0, 0, 0, 0)
+text = "REC"
+font_size = 22
+
+[node name="Waltemark" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=1016824768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18846686, -0.17346072, -0.26576477)
+pixel_size = 0.001
+modulate = Color(1, 1, 1, 0.5254902)
+outline_modulate = Color(0, 0, 0, 0)
+text = "PRIVATE VHS RECORDING  
+DO NOT DUPLICATE. DO NOT DISTRIBUTE.  
+FOR INTERNAL USE ONLY."
+font_size = 9
+outline_size = 0
+
+[node name="Dot" type="Label3D" parent="Pivohorizontal/HUD_3D" unique_id=1180638802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22190918, 0.18218017, -0.26576477)
+pixel_size = 0.001
+outline_modulate = Color(0, 0, 0, 0)
+text = ""
+font_size = 22
+
+[node name="Dot_Animation" type="AnimationPlayer" parent="Pivohorizontal/HUD_3D/Dot" unique_id=735280810]
+libraries/ = SubResource("AnimationLibrary_64g84")
+autoplay = &"Dot"
+
+[connection signal="finished" from="NoiserCRT" to="." method="_on_noiser_crt_finished"]

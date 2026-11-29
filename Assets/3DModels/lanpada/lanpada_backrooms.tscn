@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d188barwhpm5e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0g22"]
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_v4bkq"]
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("StandardMaterial3D_h0g22")
+size = Vector3(1, 0.6876221, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vitre"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+proximity_fade_distance = 30.0
+distance_fade_max_distance = 0.25
+
+[node name="Lanpada-Backrooms" type="MeshInstance3D" unique_id=1611373380]
+transform = Transform3D(3.3973444, 0, 0, 0, 1.0154235, 0, 0, 0, 3.780945, 0, 0, 0)
+mesh = SubResource("BoxMesh_v4bkq")
+surface_material_override/0 = SubResource("StandardMaterial3D_vitre")
+
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1378795555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010340929, -0.8290105, -0.0036532283)
+light_bake_mode = 0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = -16.0
+shadow_opacity = 0.0
+shadow_blur = 0.0
+omni_range = 1.8707006

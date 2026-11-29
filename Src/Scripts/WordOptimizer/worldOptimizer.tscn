@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dkeomdaldct"]
+
+[ext_resource type="Script" uid="uid://873jmt4qekgo" path="res://Src/Scripts/WordOptimizer/world_optimizer.gd" id="1_1rr1j"]
+
+[node name="WorldOptimizer" type="Node3D" unique_id=49371508]
+process_mode = 3
+script = ExtResource("1_1rr1j")

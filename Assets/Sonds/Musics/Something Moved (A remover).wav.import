@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c836koe8vivwu"
+path="res://.godot/imported/Something Moved (A remover).wav-7f121fd749e159e06ed9264498426a98.sample"
+
+[deps]
+
+source_file="res://Assets/Sonds/Musics/Something Moved (A remover).wav"
+dest_files=["res://.godot/imported/Something Moved (A remover).wav-7f121fd749e159e06ed9264498426a98.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

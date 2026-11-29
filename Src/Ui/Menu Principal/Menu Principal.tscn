@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://cark1s6nukwm3"]
+
+[ext_resource type="Script" uid="uid://cffmxh6j4tiru" path="res://Src/Scripts/Menu Inicial/Camera/M_Camera.gd" id="1_ky1jy"]
+[ext_resource type="Script" uid="uid://brcuky3kwir8q" path="res://Src/Scripts/Menu Inicial/menu_inicial.gd" id="2_0o7oh"]
+[ext_resource type="Material" uid="uid://cydymjq3lnfnx" path="res://Src/Data/VFX/VFX_Crt.tres" id="3_bnncc"]
+[ext_resource type="AudioStream" uid="uid://ckux8373i01fv" path="res://Assets/Sonds/Musics/No One Works Here.wav" id="4_bnncc"]
+[ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="5_7jgbl"]
+[ext_resource type="Script" uid="uid://b2uo68awsnu1m" path="res://Src/Scripts/Menu Settings/M_Settings.gd" id="5_qf4xw"]
+[ext_resource type="Texture2D" uid="uid://dl5flbeq3c7un" path="res://Assets/Textures/?.webp" id="6_b0860"]
+[ext_resource type="Texture2D" uid="uid://dyflxrmy21sis" path="res://Assets/Textures/titulo.png" id="8_2fhht"]
+[ext_resource type="PackedScene" uid="uid://cp7c0kkm68hpq" path="res://Assets/3DModels/bateria/bateria_el.tscn" id="9_7jgbl"]
+[ext_resource type="PackedScene" uid="uid://c0262h67o636w" path="res://Assets/3DModels/Menu inicial/intro.tscn" id="10_bnncc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5pma"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ttveg"]
+bg_color = Color(0.102473244, 0.102473244, 0, 0)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmg0q"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0)
+
+[sub_resource type="Animation" id="Animation_qv512"]
+length = 11.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Enviroment:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-40.0]
+}
+
+[sub_resource type="Animation" id="Animation_tfxu8"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_1dh1g"]
+resource_name = "iniciar"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fade:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1.9318718, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Enviroment:volume_db")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(0.46651652, 1),
+"update": 0,
+"values": [-40.0, 5.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l5pma"]
+_data = {
+&"RESET": SubResource("Animation_qv512"),
+&"fade": SubResource("Animation_tfxu8"),
+&"iniciar": SubResource("Animation_1dh1g")
+}
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7jgbl"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_eia0e"]
+sky_material = SubResource("ProceduralSkyMaterial_7jgbl")
+
+[sub_resource type="Environment" id="Environment_bnncc"]
+background_mode = 2
+sky = SubResource("Sky_eia0e")
+glow_enabled = true
+glow_bloom = 1.0
+fog_enabled = true
+fog_sun_scatter = 0.08
+fog_aerial_perspective = 0.4
+adjustment_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=655807953]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=494387485]
+transform = Transform3D(0.52691036, 0, 0.84992087, 0, 1, 0, -0.84992087, 0, 0.52691036, 8.199564, 2.1783204, -0.61638)
+script = ExtResource("1_ky1jy")
+
+[node name="ui-menu" type="Control" parent="Camera3D" unique_id=1908968688]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 1
+script = ExtResource("2_0o7oh")
+
+[node name="sair" type="Button" parent="Camera3D/ui-menu" unique_id=1790595962]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.85400003
+anchor_right = 0.14500001
+anchor_bottom = 0.998
+offset_left = 90.0
+offset_top = 570.0
+offset_right = 213.0
+offset_bottom = 612.0
+tooltip_text = "Exit"
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_l5pma")
+text = "Exit
+"
+
+[node name="play" type="Button" parent="Camera3D/ui-menu" unique_id=941613146]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38700002
+anchor_top = 0.66
+anchor_right = 0.61300004
+anchor_bottom = 0.79200006
+offset_left = 495.0
+offset_top = 458.0
+offset_right = 655.0
+offset_bottom = 530.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+tooltip_text = "Play a game"
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_ttveg")
+button_mask = 3
+text = "PLAY"
+
+[node name="Settings" type="Button" parent="Camera3D/ui-menu" unique_id=600444247]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8357143
+anchor_top = 0.86041665
+anchor_right = 0.98333335
+anchor_bottom = 1.0020833
+offset_left = 909.0
+offset_top = 556.0
+offset_right = 1092.0
+offset_bottom = 621.99994
+tooltip_text = "Soon"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_lmg0q")
+text = "Settings"
+
+[node name="Control" type="Control" parent="Camera3D/ui-menu" unique_id=1156763217]
+layout_mode = 1
+anchor_right = 0.95238096
+anchor_bottom = 0.9166667
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="FiltroCRT" type="ColorRect" parent="Camera3D/ui-menu/Control" unique_id=1375975753]
+process_priority = 1
+texture_filter = 1
+material = ExtResource("3_bnncc")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.8
+anchor_bottom = 16.575
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Camera3D/ui-menu" unique_id=1099801911]
+libraries/ = SubResource("AnimationLibrary_l5pma")
+autoplay = &"iniciar"
+
+[node name="Fade" type="ColorRect" parent="Camera3D/ui-menu" unique_id=183017064]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(1, 2)
+layout_mode = 1
+offset_left = -0.5
+offset_top = -1.0
+offset_right = 1153.0
+offset_bottom = 646.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Settings Menu" type="CanvasLayer" parent="Camera3D/ui-menu" unique_id=1191826539 node_paths=PackedStringArray("open_button")]
+script = ExtResource("5_qf4xw")
+open_button = NodePath("../Settings")
+world_environment_path = NodePath("../../../WorldEnvironment")
+
+[node name="ImageToStl_com_liminalspace" parent="." unique_id=46384848 instance=ExtResource("10_bnncc")]
+
+[node name="Title" type="Sprite3D" parent="." unique_id=1361170679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4785414, 2.5898256, -7.550114)
+lod_bias = 0.001
+pixel_size = 0.002
+texture = ExtResource("8_2fhht")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Title" unique_id=811207928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.034306)
+light_specular = 5.423
+light_bake_mode = 0
+omni_range = 4.9810505
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Title" unique_id=895098210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.345911, 0.05583048, 0.7591047)
+light_specular = 5.423
+light_bake_mode = 0
+shadow_opacity = 0.24
+omni_range = 4.9810505
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Title" unique_id=1782643230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.541563, 0.05583048, -8.797577)
+light_specular = 5.423
+light_bake_mode = 0
+shadow_opacity = 0.24
+omni_range = 4.9810505
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Title" unique_id=1171002117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.50306, -0.8670175, -11.682964)
+light_color = Color(1, 0, 0, 1)
+light_energy = 2.645
+light_specular = 5.423
+light_bake_mode = 0
+shadow_opacity = 0.24
+omni_range = 5.47
+
+[node name="?" type="Sprite3D" parent="." unique_id=283450740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.223522, 2.2272284, -19.717031)
+lod_bias = 0.001
+pixel_size = 0.008
+axis = 0
+shaded = true
+texture = ExtResource("6_b0860")
+
+[node name="Version" type="Label3D" parent="." unique_id=785365161 groups=["optimized"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.579184, 0.21816647, -7.6354795)
+pixel_size = 0.01
+text = "Version {00}"
+
+[node name="bateria el" parent="." unique_id=446256376 groups=["optimized"] instance=ExtResource("9_7jgbl")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 3.8284836, 0.65587366, -0.9700856)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1054835557]
+environment = SubResource("Environment_bnncc")
+
+[node name="Enviroment" type="AudioStreamPlayer2D" parent="." unique_id=1263982897]
+volume_db = -40.0
+autoplay = true
+bus = &"Music"
+script = ExtResource("5_7jgbl")
+musicas = Array[AudioStream]([ExtResource("4_bnncc")])
+
+[connection signal="pressed" from="Camera3D/ui-menu/sair" to="Camera3D/ui-menu" method="_on_sair_pressed"]
+[connection signal="pressed" from="Camera3D/ui-menu/play" to="Camera3D/ui-menu" method="_on_play_pressed"]

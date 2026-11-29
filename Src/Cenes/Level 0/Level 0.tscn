@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cao30a72d44pb"]
+
+[ext_resource type="PackedScene" uid="uid://dfi0kdh18iuq" path="res://Src/Cenes/Playar/player.tscn" id="1_tayw6"]
+[ext_resource type="PackedScene" uid="uid://dket7cdxit1gt" path="res://Assets/3DModels/Backrooms LV0/mapa_das_backroms_real.tscn" id="4_ce8lm"]
+[ext_resource type="AudioStream" uid="uid://bpfn725gq82rd" path="res://Assets/Sonds/SFX/SFX_Item_Coleted.wav" id="6_nbd6g"]
+[ext_resource type="PackedScene" uid="uid://dkeomdaldct" path="res://Src/Scripts/WordOptimizer/worldOptimizer.tscn" id="6_owf58"]
+[ext_resource type="PackedScene" uid="uid://dkrksco8jj80r" path="res://Assets/3DModels/bateria/bateria el.fbx" id="6_v2147"]
+[ext_resource type="Script" uid="uid://d1moh3rrkekaa" path="res://Src/Scripts/Bateria/bateria_el.gd" id="7_uetmj"]
+[ext_resource type="Script" uid="uid://ckww28emneeyt" path="res://Src/Scripts/Elevador/Area_Animation_elevador.gd" id="8_bmqnp"]
+[ext_resource type="PackedScene" uid="uid://dc7jx5p20xj3t" path="res://Assets/3DModels/Elevador/elevador.tscn" id="8_t70vy"]
+[ext_resource type="Script" uid="uid://cixdfqw1dhahk" path="res://Src/Scripts/Elevador/Elevador.gd" id="9_nbd6g"]
+[ext_resource type="AudioStream" uid="uid://giuipkgyp3n0" path="res://Assets/Sonds/SFX/SFX_Elevador.wav" id="9_t70vy"]
+[ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="11_2af3y"]
+[ext_resource type="AudioStream" uid="uid://oebbj5ik3ggm" path="res://Assets/Sonds/SFX/SFX_Level_0.wav" id="12_3frky"]
+[ext_resource type="Texture2D" uid="uid://d321eaegool3g" path="res://Assets/Textures/VHS.jpg" id="13_3frky"]
+[ext_resource type="ArrayOccluder3D" uid="uid://dnuepaax34cyu" path="res://Src/Cenes/Level 0/Level 0.occ" id="14_ryq2p"]
+
+[sub_resource type="Environment" id="Environment_7i2at"]
+background_mode = 3
+ambient_light_sky_contribution = 0.0
+fog_enabled = true
+fog_light_color = Color(0.17338532, 0.19095004, 0.13122998, 1)
+fog_light_energy = 3.24
+adjustment_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b4ula"]
+size = Vector3(0.2758789, 0.59698486, 0.46331787)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmqnp"]
+size = Vector3(5.570425, 9.313599, 4.65788)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1ctu"]
+size = Vector3(0.8046875, 1.0651855, 1.0161133)
+
+[node name="level 0" type="Node3D" unique_id=1213272676]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=259586052]
+process_mode = 3
+script = ExtResource("11_2af3y")
+musicas = Array[AudioStream]([ExtResource("12_3frky")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1331762548]
+environment = SubResource("Environment_7i2at")
+
+[node name="WorldOptimizer" parent="." unique_id=49371508 node_paths=PackedStringArray("player", "objects_root") instance=ExtResource("6_owf58")]
+player = NodePath("../player")
+objects_root = NodePath("../Level-0")
+unload_distance = 45.0
+update_interval = 0.05
+
+[node name="Level-0" parent="." unique_id=1677786065 instance=ExtResource("4_ce8lm")]
+
+[node name="player" parent="." unique_id=1936457795 instance=ExtResource("1_tayw6")]
+
+[node name="bateria el" parent="." unique_id=446256376 groups=["optimized", "pickupable"] instance=ExtResource("6_v2147")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.0283947, -1.6106219, -2.0241675)
+
+[node name="Elevador" parent="." unique_id=1135285704 groups=["optimized"] instance=ExtResource("8_t70vy")]
+transform = Transform3D(-1, 0, 9.135246e-08, 0, 0.784, 0, -1.509958e-07, 0, -0.605, 95.2435, -2.5712783, 21.470808)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Elevador" unique_id=1820594977 node_paths=PackedStringArray("playar") groups=["pickupable"]]
+transform = Transform3D(1, 0, 1.4210858e-14, 0, 1, 0, -1.4210858e-14, 0, 1, 2.6991348, 4.171847, -3.1793098)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("9_nbd6g")
+next_scene = "uid://b76qc7manj3ud"
+playar = NodePath("../../player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/StaticBody3D2" unique_id=326931310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14282227, 0.16567999, -0.08139038)
+shape = SubResource("BoxShape3D_b4ula")
+
+[node name="Label3D" type="Label3D" parent="Elevador" unique_id=1870139057 groups=["optimized"]]
+transform = Transform3D(0.9999994, 0, -3.5527137e-14, 0, 1, 0, 0, 0, 1, 2.6656494, 4.851963, -3.0501022)
+billboard = 1
+text = "buton 
+here:"
+
+[node name="Area3D" type="Area3D" parent="Elevador" unique_id=1997452750 node_paths=PackedStringArray("audio")]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("8_bmqnp")
+elevador_ativado = true
+audio = NodePath("../Elevador-sond")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevador/Area3D" unique_id=1978349019]
+transform = Transform3D(0.999997, 0, -1.7763568e-13, 0, 1, 0, -2.842171e-14, 0, 1, 2.9607925, 4.8442993, 0.054351807)
+shape = SubResource("BoxShape3D_bmqnp")
+
+[node name="Elevador-sond" type="AudioStreamPlayer2D" parent="Elevador" unique_id=88387605]
+stream = ExtResource("9_t70vy")
+volume_db = 24.0
+
+[node name="VHS" type="Sprite3D" parent="." unique_id=1996869707 groups=["optimized"]]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 36.14807, 0.9549693, 12.0756855)
+layers = 4
+pixel_size = 0.0015
+billboard = 2
+shaded = true
+texture = ExtResource("13_3frky")
+
+[node name="Bateria" type="StaticBody3D" parent="VHS" unique_id=1182511173 node_paths=PackedStringArray("audio") groups=["pickupable"]]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("7_uetmj")
+item_id = "0"
+item_name = "bateria"
+audio = NodePath("Bateria-sond")
+silence_threshold_db = -10.0
+
+[node name="Bateria-sond" type="AudioStreamPlayer2D" parent="VHS/Bateria" unique_id=112032980]
+stream = ExtResource("6_nbd6g")
+volume_db = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VHS/Bateria" unique_id=250534399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09765625, -0.0089111375, -0.03126496)
+shape = SubResource("BoxShape3D_s1ctu")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=2057016108]
+occluder = ExtResource("14_ryq2p")
+
+[connection signal="body_entered" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_exited"]
