@@ -4,8 +4,6 @@
 [ext_resource type="ArrayMesh" uid="uid://bm17ept47co1k" path="res://Assets/3DModels/Cadeira/13494_Folding_Chairs_v1_L3.obj" id="2_rjuwj"]
 [ext_resource type="Texture2D" uid="uid://tbfl6qlw40ss" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_0.png" id="2_y4yms"]
 [ext_resource type="Texture2D" uid="uid://i3rq8ymfm7pn" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_1.png" id="3_4sjbo"]
-[ext_resource type="Texture2D" uid="uid://bhwclxgr0ylu" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_1 N.png" id="4_4sjbo"]
-[ext_resource type="Texture2D" uid="uid://ck5qqdalmgseq" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_1 R.png" id="4_difgf"]
 [ext_resource type="PackedScene" uid="uid://d188barwhpm5e" path="res://Assets/3DModels/lanpada/lanpada_backrooms.tscn" id="4_v4bkq"]
 [ext_resource type="Script" uid="uid://cjsjv66tu8hh6" path="res://Src/Scripts/lampadas/Lanpada.gd" id="5_vitre"]
 [ext_resource type="Texture2D" uid="uid://bbfj2fmp2eaf0" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_2.png" id="7_dpkv2"]
@@ -1437,9 +1435,7 @@ data = PackedVector3Array(0.2786, 1.0315, 0.014099999, 0.2662, 1.0315, 0.0140999
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tvfqs"]
 albedo_texture = ExtResource("3_4sjbo")
 roughness = 0.38
-roughness_texture = ExtResource("4_difgf")
 normal_enabled = true
-normal_texture = ExtResource("4_4sjbo")
 uv1_scale = Vector3(2, 2, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sulqa"]

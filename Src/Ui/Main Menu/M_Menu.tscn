@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cffmxh6j4tiru" path="res://Src/Scripts/Menu Inicial/Camera/M_Camera.gd" id="1_ky1jy"]
 [ext_resource type="Script" uid="uid://brcuky3kwir8q" path="res://Src/Scripts/Menu Inicial/menu_inicial.gd" id="2_0o7oh"]
+[ext_resource type="PackedScene" uid="uid://cao30a72d44pb" path="res://Src/Cenes/Level 0/Level 0.tscn" id="3_7artb"]
 [ext_resource type="Material" uid="uid://cydymjq3lnfnx" path="res://Src/Data/VFX/VFX_Crt.tres" id="3_bnncc"]
 [ext_resource type="AudioStream" uid="uid://ckux8373i01fv" path="res://Assets/Sonds/Musics/No One Works Here.wav" id="4_bnncc"]
 [ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="5_7jgbl"]
 [ext_resource type="Script" uid="uid://b2uo68awsnu1m" path="res://Src/Scripts/Menu Settings/M_Settings.gd" id="5_qf4xw"]
 [ext_resource type="Texture2D" uid="uid://dl5flbeq3c7un" path="res://Assets/Textures/?.webp" id="6_b0860"]
 [ext_resource type="Texture2D" uid="uid://dyflxrmy21sis" path="res://Assets/Textures/titulo.png" id="8_2fhht"]
-[ext_resource type="PackedScene" uid="uid://cp7c0kkm68hpq" path="res://Assets/3DModels/bateria/bateria_el.tscn" id="9_7jgbl"]
 [ext_resource type="PackedScene" uid="uid://c0262h67o636w" path="res://Assets/3DModels/Menu inicial/intro.tscn" id="10_bnncc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l5pma"]
@@ -129,6 +129,7 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 1
 script = ExtResource("2_0o7oh")
+NexCene = ExtResource("3_7artb")
 
 [node name="sair" type="Button" parent="Camera3D/ui-menu" unique_id=1790595962]
 layout_mode = 1
@@ -225,6 +226,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Settings Menu" type="CanvasLayer" parent="Camera3D/ui-menu" unique_id=1191826539 node_paths=PackedStringArray("open_button")]
 script = ExtResource("5_qf4xw")
+toggle_key = 0
 open_button = NodePath("../Settings")
 world_environment_path = NodePath("../../../WorldEnvironment")
 
@@ -277,9 +279,6 @@ texture = ExtResource("6_b0860")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.579184, 0.21816647, -7.6354795)
 pixel_size = 0.01
 text = "Version {00}"
-
-[node name="bateria el" parent="." unique_id=446256376 groups=["optimized"] instance=ExtResource("9_7jgbl")]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 3.8284836, 0.65587366, -0.9700856)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1054835557]
 environment = SubResource("Environment_bnncc")

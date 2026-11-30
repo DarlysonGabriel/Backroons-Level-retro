@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bo17ykktirqww" path="res://Src/Scripts/Playar/Player.gd" id="1_a7ywf"]
 [ext_resource type="AudioStream" uid="uid://ns883yj8nfqw" path="res://Assets/Sonds/SFX/SFX_Noiser_CRT.wav" id="2_bv1vg"]
 [ext_resource type="Material" uid="uid://cydymjq3lnfnx" path="res://Src/Data/VFX/VFX_Crt.tres" id="3_gydcd"]
+[ext_resource type="PackedScene" uid="uid://dy7beiixd2ess" path="res://Src/Ui/Dialog Menu/M_Dialog.tscn" id="4_bas8a"]
 [ext_resource type="Script" uid="uid://ckx5r8b585b6c" path="res://Src/Scripts/Playar/Sistem_Interactive.gd" id="4_otlfr"]
-[ext_resource type="PackedScene" uid="uid://cwp2y4a08xf0g" path="res://Src/Ui/Menu Pause/menu_pause.tscn" id="4_yhfnj"]
+[ext_resource type="PackedScene" uid="uid://cwp2y4a08xf0g" path="res://Src/Ui/Pause Menu/P_Menu.tscn" id="4_yhfnj"]
 [ext_resource type="Script" uid="uid://cbo5yij305wqv" path="res://Src/Scripts/Debug/D_Fps.gd" id="6_bv1vg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_td1pt"]
@@ -158,6 +159,7 @@ process_mode = 3
 stream = ExtResource("2_bv1vg")
 volume_db = 24.0
 autoplay = true
+bus = &"SFX"
 
 [node name="Pivohorizontal" type="Node3D" parent="." unique_id=1162728326]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.792828, 0)
@@ -205,6 +207,7 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
 [node name="Color" type="ColorRect" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=1531401472]
+visible = false
 modulate = Color(0, 0, 0, 1)
 z_index = 2
 layout_mode = 1
@@ -223,6 +226,9 @@ metadata/_edit_lock_ = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=1876356313]
 libraries/ = SubResource("AnimationLibrary_otlfr")
 autoplay = &"iniciar"
+
+[node name="DialogScreen" parent="Pivohorizontal/Camera3D/UI/HUD_2D" unique_id=868991569 instance=ExtResource("4_bas8a")]
+layout_mode = 1
 
 [node name="menu_pause" parent="Pivohorizontal/Camera3D" unique_id=736009540 instance=ExtResource("4_yhfnj")]
 

@@ -37,6 +37,7 @@ objects_root = NodePath("../Level-1")
 
 [node name="Enviroment" type="AudioStreamPlayer2D" parent="." unique_id=1591795565]
 process_mode = 3
+bus = &"Music"
 script = ExtResource("10_grhc7")
 musicas = Array[AudioStream]([ExtResource("11_5nei8")])
 
@@ -62,7 +63,8 @@ shape = SubResource("BoxShape3D_8ux28")
 
 [node name="Label3D" type="Label3D" parent="Elevador" unique_id=330755644 groups=["optimized"]]
 transform = Transform3D(0.9999994, 0, -3.5527137e-14, 0, 1, 0, 0, 0, 1, 2.6656494, 4.851963, -3.2848206)
-billboard = 1
+billboard = 2
+shaded = true
 text = "buton 
 here:"
 
@@ -81,6 +83,7 @@ shape = SubResource("BoxShape3D_p470d")
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer2D" parent="Elevador" unique_id=1705680202]
 stream = ExtResource("6_u8rre")
 volume_db = 24.0
+bus = &"SFX"
 
 [node name="player" parent="." unique_id=1936457795 instance=ExtResource("2_scq0w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -252.22183, 1.9435282, -133.35808)
@@ -178,8 +181,8 @@ axis = 1
 texture = ExtResource("9_p470d")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=41813027]
-visible = false
 occluder = ExtResource("11_vnq7r")
+bake_simplification_distance = 0.4
 
 [connection signal="body_entered" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_exited"]

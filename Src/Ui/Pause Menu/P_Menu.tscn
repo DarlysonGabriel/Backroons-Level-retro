@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwp2y4a08xf0g"]
 
 [ext_resource type="Script" uid="uid://c20ar6j24i3v2" path="res://Src/Scripts/Menu Pause/M_Pause.gd" id="1_36dio"]
+[ext_resource type="Script" uid="uid://b2uo68awsnu1m" path="res://Src/Scripts/Menu Settings/M_Settings.gd" id="2_uqajj"]
 
 [sub_resource type="Animation" id="Animation_v2n0t"]
 length = 0.001
@@ -19,7 +20,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("voltar_jogar:modulate")
+tracks/1/path = NodePath("VBoxContainer/voltar_jogar:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -31,7 +32,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("sair_jogo:modulate")
+tracks/2/path = NodePath("VBoxContainer/sair_jogo:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -51,6 +52,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(0, 0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/Settings:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_d4vvc"]
@@ -85,7 +98,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("voltar_jogar:modulate")
+tracks/1/path = NodePath("VBoxContainer/voltar_jogar:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -97,10 +110,22 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("sair_jogo:modulate")
+tracks/2/path = NodePath("VBoxContainer/sair_jogo:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Settings:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
@@ -124,7 +149,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("sair_jogo:modulate")
+tracks/1/path = NodePath("VBoxContainer/sair_jogo:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -136,10 +161,22 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("voltar_jogar:modulate")
+tracks/2/path = NodePath("VBoxContainer/voltar_jogar:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(-0.033333335, 1),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Settings:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
@@ -167,33 +204,46 @@ offset_right = -1.3200684
 offset_bottom = -2.0000305
 color = Color(0, 0.45882353, 0.92941177, 0)
 
-[node name="voltar_jogar" type="Button" parent="." unique_id=1679008148]
-modulate = Color(1, 1, 1, 0)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1941754488 node_paths=PackedStringArray("open_button")]
+layer = 0
+script = ExtResource("2_uqajj")
+toggle_key = 0
+open_button = NodePath("../VBoxContainer/Settings")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=453180567]
 anchors_preset = -1
-anchor_left = 0.35200003
-anchor_top = 0.26700002
-anchor_right = 0.66
-anchor_bottom = 0.43300003
-offset_left = 0.3199768
-offset_top = -0.16000366
-offset_right = -0.4000244
-offset_bottom = 0.1599884
+anchor_left = 0.38020834
+anchor_top = 0.20833333
+anchor_right = 0.6197917
+anchor_bottom = 0.7916667
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 19
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="voltar_jogar" type="Button" parent="VBoxContainer" unique_id=1679008148]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 26
-text = "Resume game"
+text = "Resume"
 
-[node name="sair_jogo" type="Button" parent="." unique_id=649044803]
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=1876361681]
 modulate = Color(1, 1, 1, 0)
-anchors_preset = -1
-anchor_left = 0.35200003
-anchor_top = 0.55
-anchor_right = 0.66
-anchor_bottom = 0.717
-offset_left = 0.3199768
-offset_right = -0.4000244
-offset_bottom = -0.16000366
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 27
-text = "Exit game"
+button_mask = 3
+text = "Settings"
+
+[node name="sair_jogo" type="Button" parent="VBoxContainer" unique_id=649044803]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 27
+text = "Exit "
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=651729498]
 libraries/ = SubResource("AnimationLibrary_0dnff")
@@ -207,5 +257,5 @@ offset_bottom = -2.0000305
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[connection signal="pressed" from="voltar_jogar" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="sair_jogo" to="." method="_on_sair_jogo_pressed"]
+[connection signal="pressed" from="VBoxContainer/voltar_jogar" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/sair_jogo" to="." method="_on_sair_jogo_pressed"]

@@ -41,6 +41,7 @@ func resume_game() -> void:
 		return
 	is_transitioning = true
 	get_tree().paused = false
+	$CanvasLayer.close_settings()
 	await play_animation("out")
 	is_paused = false
 	visible = false
@@ -62,5 +63,6 @@ func _on_sair_jogo_pressed() -> void:
 	get_tree().paused = false
 	is_paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	$CanvasLayer.close_settings()
 	await play_animation("fade")
 	get_tree().quit()

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cg6qvvjbre1sc"]
 
 [ext_resource type="Script" uid="uid://dhyfbo8rktin" path="res://Src/Scripts/Video/Initial Cutcine/IC_Historia.gd" id="1_cipqu"]
-[ext_resource type="PackedScene" uid="uid://cark1s6nukwm3" path="res://Src/Ui/Menu Principal/Menu Principal.tscn" id="2_5a3a6"]
+[ext_resource type="PackedScene" uid="uid://cark1s6nukwm3" path="res://Src/Ui/Main Menu/M_Menu.tscn" id="2_5a3a6"]
 [ext_resource type="VideoStream" uid="uid://bvx5kfvsf2mfq" path="res://Assets/Cutcines/Cutcine-historia.ogv" id="2_a63cl"]
 [ext_resource type="Material" uid="uid://cydymjq3lnfnx" path="res://Src/Data/VFX/VFX_Crt.tres" id="3_v08bc"]
+[ext_resource type="Script" uid="uid://b2uo68awsnu1m" path="res://Src/Scripts/Menu Settings/M_Settings.gd" id="5_btq21"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a63cl"]
 bg_color = Color(0, 0, 0, 0)
@@ -57,6 +58,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Button:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_tfxu8"]
@@ -114,6 +127,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Button:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.133333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1dh1g"]
 _data = {
@@ -160,6 +185,7 @@ grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.42745098)
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBoxFlat_a63cl")
+disabled = true
 text = "Skip"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1903674952]
@@ -223,6 +249,13 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=847867047 node_paths=PackedStringArray("open_button")]
+layer = -999
+visible = false
+script = ExtResource("5_btq21")
+toggle_key = 0
+open_button = NodePath("../Button")
 
 [connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
