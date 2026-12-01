@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dket7cdxit1gt" path="res://Assets/3DModels/Backrooms LV0/mapa_das_backroms_real.tscn" id="4_ce8lm"]
 [ext_resource type="AudioStream" uid="uid://bpfn725gq82rd" path="res://Assets/Sonds/SFX/SFX_Item_Coleted.wav" id="6_nbd6g"]
 [ext_resource type="PackedScene" uid="uid://dkeomdaldct" path="res://Src/Scripts/WordOptimizer/worldOptimizer.tscn" id="6_owf58"]
-[ext_resource type="Script" uid="uid://d1moh3rrkekaa" path="res://Src/Scripts/Bateria/bateria_el.gd" id="7_uetmj"]
 [ext_resource type="Script" uid="uid://ckww28emneeyt" path="res://Src/Scripts/Elevador/Area_Animation_elevador.gd" id="8_bmqnp"]
 [ext_resource type="PackedScene" uid="uid://dc7jx5p20xj3t" path="res://Assets/3DModels/Elevador/elevador.tscn" id="8_t70vy"]
 [ext_resource type="Script" uid="uid://cixdfqw1dhahk" path="res://Src/Scripts/Elevador/Elevador.gd" id="9_nbd6g"]
 [ext_resource type="AudioStream" uid="uid://giuipkgyp3n0" path="res://Assets/Sonds/SFX/SFX_Elevador.wav" id="9_t70vy"]
 [ext_resource type="Script" uid="uid://buqf2kw1mw6hs" path="res://Src/Scripts/Music/LoopMode.gd" id="11_2af3y"]
+[ext_resource type="Script" uid="uid://d1moh3rrkekaa" path="res://Src/Scripts/Music/Sistem_coleted.gd" id="11_ryq2p"]
 [ext_resource type="AudioStream" uid="uid://oebbj5ik3ggm" path="res://Assets/Sonds/SFX/SFX_Level_0.wav" id="12_3frky"]
 [ext_resource type="Texture2D" uid="uid://d321eaegool3g" path="res://Assets/Textures/VHS.jpg" id="13_3frky"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dnuepaax34cyu" path="res://Src/Cenes/Level 0/Level 0.occ" id="14_ryq2p"]
@@ -31,6 +31,42 @@ size = Vector3(5.570425, 9.313599, 4.65788)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s1ctu"]
 size = Vector3(0.8046875, 1.0651855, 1.0161133)
+
+[sub_resource type="Animation" id="Animation_ryq2p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3wrpa"]
+resource_name = "fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.23325826, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cfs4m"]
+_data = {
+&"RESET": SubResource("Animation_ryq2p"),
+&"fade": SubResource("Animation_3wrpa")
+}
 
 [node name="level 0" type="Node3D" unique_id=1213272676]
 
@@ -99,23 +135,27 @@ billboard = 2
 shaded = true
 texture = ExtResource("13_3frky")
 
-[node name="Bateria" type="StaticBody3D" parent="VHS" unique_id=1182511173 node_paths=PackedStringArray("audio") groups=["pickupable"]]
+[node name="ITEM" type="StaticBody3D" parent="VHS" unique_id=1182511173 node_paths=PackedStringArray("item_object", "audio", "anim") groups=["pickupable"]]
 collision_layer = 7
 collision_mask = 7
-script = ExtResource("7_uetmj")
+script = ExtResource("11_ryq2p")
 item_id = "0"
-item_name = "bateria"
-audio = NodePath("Bateria-sond")
-silence_threshold_db = -10.0
+item_name = "VHS"
+item_object = NodePath("..")
+audio = NodePath("Sond")
+anim = NodePath("../AnimationPlayer")
 
-[node name="Bateria-sond" type="AudioStreamPlayer2D" parent="VHS/Bateria" unique_id=112032980]
+[node name="Sond" type="AudioStreamPlayer2D" parent="VHS/ITEM" unique_id=112032980]
 stream = ExtResource("6_nbd6g")
 volume_db = 10.0
 bus = &"SFX"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="VHS/Bateria" unique_id=250534399]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VHS/ITEM" unique_id=250534399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09765625, -0.0089111375, -0.03126496)
 shape = SubResource("BoxShape3D_s1ctu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VHS" unique_id=2074083949]
+libraries/ = SubResource("AnimationLibrary_cfs4m")
 
 [node name="Dialog" type="Node3D" parent="." unique_id=1851760390]
 script = ExtResource("15_3wrpa")

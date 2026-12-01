@@ -25,6 +25,8 @@ buses/default_bus_layout="uid://x3v1ejb8x3mg"
 
 [display]
 
+window/size/mode=3
+window/size/extend_to_title=true
 window/stretch/mode="canvas_items"
 
 [global_group]

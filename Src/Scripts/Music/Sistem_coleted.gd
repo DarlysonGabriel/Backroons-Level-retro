@@ -1,15 +1,19 @@
-
 extends StaticBody3D
 
-@export var item_id: String = "bateria"
-@export var item_name: String = "Bateria"
+@export_category("Item propriedades")
+@export var item_id: String = ""
+@export var item_name: String = ""
+@export var item_object: Node3D
 @export var audio: AudioStreamPlayer2D
 
 @export_group("Detecção de silêncio")
-@export var silence_threshold_db: float = -45.0
-@export_range(0.1, 2.0, 0.05) var silence_duration: float = 0.4
-@export_range(0.01, 0.2, 0.01) var check_interval: float = 0.05
-@export_range(1.0, 120.0, 1.0) var max_wait_seconds: float = 30.0
+@export var silence_threshold_db: float = 10.0
+@export_range(0.1, 2.0, 0.05) var silence_duration: float = 0.1
+@export_range(0.01, 1, 0.01) var check_interval: float = 1.0
+@export_range(1.0, 120.00, 1.0) var max_wait_seconds: float = 0.1
+
+@export_group("Dependencias de outros OBJS")
+@export var anim : AnimationPlayer
 
 var collected: bool = false
 
@@ -24,10 +28,11 @@ func interact() -> void:
 
 	if is_instance_valid(audio) and audio.stream != null:
 		audio.play()
+		anim.play("fade")
 		await _wait_until_audio_is_silent()
 
 	print("PEGOU: ", item_name)
-	$"..".queue_free()
+	item_object.queue_free()
 	queue_free()
 
 
@@ -47,7 +52,7 @@ func _wait_until_audio_is_silent() -> void:
 			break
 
 	if analyzer_index == -1:
-		push_warning("Adicione AudioEffectSpectrumAnalyzer ao barramento do áudio.")
+		push_warning("AfectSpectrum Andicione AudioEfalyzer ao barramento do áudio.")
 		await audio.finished
 		return
 

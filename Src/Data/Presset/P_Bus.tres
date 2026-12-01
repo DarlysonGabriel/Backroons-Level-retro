@@ -2,6 +2,8 @@
 
 [sub_resource type="AudioEffectSpectrumAnalyzer" id="AudioEffectSpectrumAnalyzer_j3pel"]
 resource_name = "SpectrumAnalyzer"
+buffer_length = 4.0
+fft_size = 3
 
 [resource]
 bus/0/solo = true
@@ -15,7 +17,7 @@ bus/2/name = &"SFX"
 bus/2/solo = true
 bus/2/mute = false
 bus/2/bypass_fx = false
-bus/2/volume_db = 0.0
+bus/2/volume_db = -0.13049698
 bus/2/send = &"Master"
 bus/2/effect/0/effect = SubResource("AudioEffectSpectrumAnalyzer_j3pel")
 bus/2/effect/0/enabled = true

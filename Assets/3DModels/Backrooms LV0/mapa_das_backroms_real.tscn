@@ -9,11 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://bbfj2fmp2eaf0" path="res://Assets/3DModels/Backrooms LV0/mapa das backroms real_2.png" id="7_dpkv2"]
 [ext_resource type="Texture2D" uid="uid://catgkv2mvax6n" path="res://Assets/Textures/Setas.webp" id="8_svr07"]
 [ext_resource type="ArrayOccluder3D" uid="uid://b1kbjt13bh6bq" path="res://Assets/3DModels/Backrooms LV0/mapa_das_backroms_real.occ" id="9_vnhww"]
+[ext_resource type="Texture2D" uid="uid://ck5moe5njsgun" path="res://Assets/3DModels/mesa/table_occlusion_map.jpg" id="10_5k1aj"]
 [ext_resource type="Texture2D" uid="uid://vqou8tj2in1s" path="res://Assets/3DModels/mesa/table_color.jpg" id="13_difgf"]
-[ext_resource type="Texture2D" uid="uid://brdj15bv3e21v" path="res://Assets/3DModels/mesa/table_final_map.jpg" id="14_y8oc4"]
 [ext_resource type="ArrayMesh" uid="uid://cwyhykesofyp3" path="res://Assets/3DModels/mesa/table.obj" id="15_60rb0"]
-[ext_resource type="Texture2D" uid="uid://cjjt8fe1nakcv" path="res://Assets/Textures/missing1.jpg" id="15_ejjes"]
-[ext_resource type="Texture2D" uid="uid://dl5flbeq3c7un" path="res://Assets/Textures/?.webp" id="16_t2hjx"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h0g22"]
 data = PackedVector3Array(-0.0404, -0.33249998, 0.014099999, -0.0404, -0.3525, 0.014099999, -0.0404, -0.3525, -0.0058999998, -0.0404, -0.3525, -0.0058999998, -0.0404, -0.33249998, -0.0058999998, -0.0404, -0.33249998, 0.014099999, -0.020399999, -0.33249998, 0.014099999, -0.0404, -0.33249998, 0.014099999, -0.0404, -0.33249998, -0.0058999998, -0.0404, -0.33249998, -0.0058999998, -0.020399999, -0.33249998, -0.0058999998, -0.020399999, -0.33249998, 0.014099999, -0.020399999, -0.3525, 0.014099999, -0.020399999, -0.33249998, 0.014099999, -0.020399999, -0.33249998, -0.0058999998, -0.020399999, -0.33249998, -0.0058999998, -0.020399999, -0.3525, -0.0058999998, -0.020399999, -0.3525, 0.014099999, -0.0404, -0.3525, 0.014099999, -0.020399999, -0.3525, 0.014099999, -0.020399999, -0.3525, -0.0058999998, -0.020399999, -0.3525, -0.0058999998, -0.0404, -0.3525, -0.0058999998, -0.0404, -0.3525, 0.014099999, -0.020399999, -0.3525, -0.0058999998, -0.020399999, -0.33249998, -0.0058999998, -0.0404, -0.33249998, -0.0058999998, -0.0404, -0.33249998, -0.0058999998, -0.0404, -0.3525, -0.0058999998, -0.020399999, -0.3525, -0.0058999998, -0.0404, -0.3525, 0.014099999, -0.0404, -0.33249998, 0.014099999, -0.020399999, -0.33249998, 0.014099999, -0.020399999, -0.33249998, 0.014099999, -0.020399999, -0.3525, 0.014099999, -0.0404, -0.3525, 0.014099999)
@@ -1515,10 +1513,10 @@ size = Vector3(31.282211, 15.52, 25.4195)
 [sub_resource type="BoxShape3D" id="BoxShape3D_vnhww"]
 size = Vector3(14.7348, 15.52, 25.4195)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_difgf"]
-albedo_texture = ExtResource("14_y8oc4")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejjes"]
+albedo_texture = ExtResource("10_5k1aj")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y8oc4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2hjx"]
 albedo_texture = ExtResource("13_difgf")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_opmg1"]
@@ -4450,8 +4448,8 @@ bake_simplification_distance = 0.12
 
 [node name="Table" type="MeshInstance3D" parent="." index="446" unique_id=2126031640 groups=["optimized"]]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 36.82808, -1.9919208, 10.468702)
-material_override = SubResource("StandardMaterial3D_difgf")
-material_overlay = SubResource("StandardMaterial3D_y8oc4")
+material_override = SubResource("StandardMaterial3D_ejjes")
+material_overlay = SubResource("StandardMaterial3D_t2hjx")
 mesh = ExtResource("15_60rb0")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Table" index="0" unique_id=2092239397]
@@ -4459,109 +4457,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19201049, -4.7683716e-07
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Table/StaticBody3D" index="0" unique_id=1711772582]
 shape = SubResource("BoxShape3D_opmg1")
-
-[node name="Sprite3D" type="Sprite3D" parent="." index="447" unique_id=1425180269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.006088, 1.0919404, -2.5988083)
-pixel_size = 0.001
-shaded = true
-texture = ExtResource("15_ejjes")
-
-[node name="Sprite3D2" type="Sprite3D" parent="." index="448" unique_id=413205640]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.64949, 1.0919404, -40.65063)
-flip_h = true
-modulate = Color(0.566177, 0.566177, 0.566177, 1)
-pixel_size = 0.001
-shaded = true
-texture = ExtResource("15_ejjes")
-
-[node name="Sprite3D3" type="Sprite3D" parent="." index="449" unique_id=1940306394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.467205, -2.1784997, -40.836662)
-flip_h = true
-flip_v = true
-modulate = Color(0.6431373, 0, 0, 1)
-pixel_size = 0.001
-transparent = false
-shaded = true
-texture_filter = 0
-texture = ExtResource("15_ejjes")
-
-[node name="Sprite3D4" type="Sprite3D" parent="." index="450" unique_id=1347146835]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.78083, -2.687571, -37.079666)
-flip_h = true
-flip_v = true
-modulate = Color(0.6431373, 0, 0, 1)
-pixel_size = 0.014
-axis = 1
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D5" type="Sprite3D" parent="." index="451" unique_id=2088262777]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.739908, 0.80104804, -40.95238)
-flip_h = true
-modulate = Color(0.6431373, 0, 0, 1)
-pixel_size = 0.013
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D8" type="Sprite3D" parent="." index="452" unique_id=2122471071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.165737, -0.06737256, -73.6474)
-flip_h = true
-modulate = Color(0.6431373, 0, 0, 1)
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D9" type="Sprite3D" parent="." index="453" unique_id=1679495432]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.07038, -0.06737256, -72.59828)
-flip_h = true
-modulate = Color(0.6431373, 0, 0, 1)
-axis = 0
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D10" type="Sprite3D" parent="." index="454" unique_id=716911392]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.538, -2.845, -70.941)
-flip_h = true
-flip_v = true
-modulate = Color(0.6431373, 0, 0, 1)
-axis = 1
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D11" type="Sprite3D" parent="." index="455" unique_id=624634249]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -36.667572, -2.7264209, -72.81568)
-flip_h = true
-flip_v = true
-modulate = Color(0.6431373, 0, 0, 1)
-axis = 1
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D7" type="Sprite3D" parent="." index="456" unique_id=1996787324]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.602552, -2.8570828, -52.41045)
-flip_v = true
-modulate = Color(0.6431373, 0, 0, 1)
-axis = 1
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." index="457" unique_id=980424988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.972233, 0, -71.04805)
-light_color = Color(1, 0, 0, 1)
-light_energy = 1.673
-omni_range = 5.040857
-omni_attenuation = 0.439
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="." index="458" unique_id=729964988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.576847, 0, -38.898293)
-light_color = Color(1, 0, 0, 1)
-light_energy = 1.673
-omni_range = 6.313
-omni_attenuation = 0.439
-
-[node name="OmniLight3D3" type="OmniLight3D" parent="." index="459" unique_id=636334865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.072561, 0.36722493, -45.010025)
-light_color = Color(1, 0, 0, 1)
-light_energy = 2.645
-shadow_bias = 0.661
-omni_range = 3.732
-omni_attenuation = 2.682

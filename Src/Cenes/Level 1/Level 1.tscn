@@ -12,6 +12,12 @@
 [ext_resource type="AudioStream" uid="uid://ddkk5wx6x68c" path="res://Assets/Sonds/SFX/SFX_Level_1.wav" id="11_5nei8"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dx5r4f2hbs45q" path="res://Src/Cenes/Level 1/Level 1.occ" id="11_vnq7r"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ux28"]
+size = Vector3(0.2758789, 0.59698486, 0.46331787)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p470d"]
+size = Vector3(4.8897047, 9.313599, 13.550761)
+
 [sub_resource type="Environment" id="Environment_p470d"]
 background_energy_multiplier = 0.07
 ambient_light_sky_contribution = 0.0
@@ -21,12 +27,6 @@ fog_light_color = Color(0.034857392, 0.044002637, 0.05639039, 1)
 fog_density = 0.5
 fog_sky_affect = 0.0
 fog_depth_curve = 0.21022372
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8ux28"]
-size = Vector3(0.2758789, 0.59698486, 0.46331787)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_p470d"]
-size = Vector3(4.8897047, 9.313599, 13.550761)
 
 [node name="Level1" type="Node3D" unique_id=2121632722]
 
@@ -42,9 +42,6 @@ script = ExtResource("10_grhc7")
 musicas = Array[AudioStream]([ExtResource("11_5nei8")])
 
 [node name="Level-1" parent="." unique_id=1287534888 instance=ExtResource("6_c0roo")]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1870597840]
-environment = SubResource("Environment_p470d")
 
 [node name="Elevador" parent="." unique_id=1135285704 groups=["optimized"] instance=ExtResource("4_c0roo")]
 transform = Transform3D(-4.371139e-08, 0, 0.605, 0, 0.784, 0, -1, 0, -2.644539e-08, -252.00473, 0, -133.95825)
@@ -183,6 +180,9 @@ texture = ExtResource("9_p470d")
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=41813027]
 occluder = ExtResource("11_vnq7r")
 bake_simplification_distance = 0.4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1870597840]
+environment = SubResource("Environment_p470d")
 
 [connection signal="body_entered" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Elevador/Area3D" to="Elevador/Area3D" method="_on_body_exited"]

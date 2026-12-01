@@ -110,13 +110,21 @@ sky_material = SubResource("ProceduralSkyMaterial_7jgbl")
 
 [sub_resource type="Environment" id="Environment_bnncc"]
 background_mode = 2
+background_energy_multiplier = 1.16
 sky = SubResource("Sky_eia0e")
+sky_custom_fov = 62.9
+reflected_light_source = 2
 glow_enabled = true
 glow_bloom = 1.0
+glow_hdr_threshold = 0.0
+glow_hdr_scale = 0.0
 fog_enabled = true
 fog_sun_scatter = 0.08
+fog_density = 0.02
 fog_aerial_perspective = 0.4
 adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 0.9
 
 [node name="Node3D" type="Node3D" unique_id=655807953]
 
@@ -234,15 +242,15 @@ world_environment_path = NodePath("../../../WorldEnvironment")
 
 [node name="Title" type="Sprite3D" parent="." unique_id=1361170679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4785414, 2.5898256, -7.550114)
-lod_bias = 0.001
 pixel_size = 0.002
+shaded = true
 texture = ExtResource("8_2fhht")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Title" unique_id=811207928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.034306)
 light_specular = 5.423
 light_bake_mode = 0
-omni_range = 4.9810505
+omni_range = 3.772532
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Title" unique_id=895098210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.345911, 0.05583048, 0.7591047)
@@ -276,9 +284,9 @@ shaded = true
 texture = ExtResource("6_b0860")
 
 [node name="Version" type="Label3D" parent="." unique_id=785365161 groups=["optimized"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.579184, 0.21816647, -7.6354795)
-pixel_size = 0.01
-text = "Version {00}"
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6229577, 0.21816647, -7.6354795)
+pixel_size = 0.009
+text = "v0.0.1"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1054835557]
 environment = SubResource("Environment_bnncc")
