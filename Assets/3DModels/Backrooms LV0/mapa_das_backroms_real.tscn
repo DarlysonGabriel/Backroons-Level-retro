@@ -4475,12 +4475,14 @@ shaded = true
 texture = ExtResource("15_ejjes")
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="449" unique_id=1940306394]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.329689, -2.1784997, -40.836662)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.467205, -2.1784997, -40.836662)
 flip_h = true
 flip_v = true
 modulate = Color(0.6431373, 0, 0, 1)
 pixel_size = 0.001
+transparent = false
 shaded = true
+texture_filter = 0
 texture = ExtResource("15_ejjes")
 
 [node name="Sprite3D4" type="Sprite3D" parent="." index="450" unique_id=1347146835]
@@ -4501,21 +4503,14 @@ pixel_size = 0.013
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="Sprite3D6" type="Sprite3D" parent="." index="452" unique_id=1255262502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.692862, -0.113729954, -54.95447)
-flip_h = true
-modulate = Color(0.6431373, 0, 0, 1)
-shaded = true
-texture = ExtResource("16_t2hjx")
-
-[node name="Sprite3D8" type="Sprite3D" parent="." index="453" unique_id=2122471071]
+[node name="Sprite3D8" type="Sprite3D" parent="." index="452" unique_id=2122471071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.165737, -0.06737256, -73.6474)
 flip_h = true
 modulate = Color(0.6431373, 0, 0, 1)
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="Sprite3D9" type="Sprite3D" parent="." index="454" unique_id=1679495432]
+[node name="Sprite3D9" type="Sprite3D" parent="." index="453" unique_id=1679495432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.07038, -0.06737256, -72.59828)
 flip_h = true
 modulate = Color(0.6431373, 0, 0, 1)
@@ -4523,7 +4518,7 @@ axis = 0
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="Sprite3D10" type="Sprite3D" parent="." index="455" unique_id=716911392]
+[node name="Sprite3D10" type="Sprite3D" parent="." index="454" unique_id=716911392]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.538, -2.845, -70.941)
 flip_h = true
 flip_v = true
@@ -4532,7 +4527,7 @@ axis = 1
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="Sprite3D11" type="Sprite3D" parent="." index="456" unique_id=624634249]
+[node name="Sprite3D11" type="Sprite3D" parent="." index="455" unique_id=624634249]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -36.667572, -2.7264209, -72.81568)
 flip_h = true
 flip_v = true
@@ -4541,7 +4536,7 @@ axis = 1
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="Sprite3D7" type="Sprite3D" parent="." index="457" unique_id=1996787324]
+[node name="Sprite3D7" type="Sprite3D" parent="." index="456" unique_id=1996787324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.602552, -2.8570828, -52.41045)
 flip_v = true
 modulate = Color(0.6431373, 0, 0, 1)
@@ -4549,22 +4544,24 @@ axis = 1
 shaded = true
 texture = ExtResource("16_t2hjx")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." index="458" unique_id=980424988]
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="457" unique_id=980424988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.972233, 0, -71.04805)
 light_color = Color(1, 0, 0, 1)
 light_energy = 1.673
-omni_range = 6.313
+omni_range = 5.040857
 omni_attenuation = 0.439
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="." index="459" unique_id=729964988]
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="458" unique_id=729964988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.576847, 0, -38.898293)
 light_color = Color(1, 0, 0, 1)
 light_energy = 1.673
 omni_range = 6.313
 omni_attenuation = 0.439
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="." index="460" unique_id=636334865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.072561, 1.1089475, -45.010025)
+[node name="OmniLight3D3" type="OmniLight3D" parent="." index="459" unique_id=636334865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.072561, 0.36722493, -45.010025)
 light_color = Color(1, 0, 0, 1)
 light_energy = 2.645
-omni_range = 5.9017816
+shadow_bias = 0.661
+omni_range = 3.732
+omni_attenuation = 2.682
