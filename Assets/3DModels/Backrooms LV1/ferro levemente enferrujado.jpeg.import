@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfnbtbktvu8hf"
 path.s3tc="res://.godot/imported/ferro levemente enferrujado.jpeg-ff9ce8b8d0ae9f5d619bd3b6f6941fb5.s3tc.ctex"
+path.etc2="res://.godot/imported/ferro levemente enferrujado.jpeg-ff9ce8b8d0ae9f5d619bd3b6f6941fb5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/Backrooms LV1/ferro levemente enferrujado.jpeg"
-dest_files=["res://.godot/imported/ferro levemente enferrujado.jpeg-ff9ce8b8d0ae9f5d619bd3b6f6941fb5.s3tc.ctex"]
+dest_files=["res://.godot/imported/ferro levemente enferrujado.jpeg-ff9ce8b8d0ae9f5d619bd3b6f6941fb5.s3tc.ctex", "res://.godot/imported/ferro levemente enferrujado.jpeg-ff9ce8b8d0ae9f5d619bd3b6f6941fb5.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://3r4yiyvc3rd4"
 path.s3tc="res://.godot/imported/Novo projeto 8 [320308C].png-6a556fceea7d729d0ab62865def64f23.s3tc.ctex"
+path.etc2="res://.godot/imported/Novo projeto 8 [320308C].png-6a556fceea7d729d0ab62865def64f23.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/Novo projeto 8 [320308C].png"
-dest_files=["res://.godot/imported/Novo projeto 8 [320308C].png-6a556fceea7d729d0ab62865def64f23.s3tc.ctex"]
+dest_files=["res://.godot/imported/Novo projeto 8 [320308C].png-6a556fceea7d729d0ab62865def64f23.s3tc.ctex", "res://.godot/imported/Novo projeto 8 [320308C].png-6a556fceea7d729d0ab62865def64f23.etc2.ctex"]
 
 [params]
 

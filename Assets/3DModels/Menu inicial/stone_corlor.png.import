@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5a2he4ir6bk"
 path.s3tc="res://.godot/imported/stone_corlor.png-89e2fe85670f0311cbb5c25fc06e2ec8.s3tc.ctex"
+path.etc2="res://.godot/imported/stone_corlor.png-89e2fe85670f0311cbb5c25fc06e2ec8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/Menu inicial/stone_corlor.png"
-dest_files=["res://.godot/imported/stone_corlor.png-89e2fe85670f0311cbb5c25fc06e2ec8.s3tc.ctex"]
+dest_files=["res://.godot/imported/stone_corlor.png-89e2fe85670f0311cbb5c25fc06e2ec8.s3tc.ctex", "res://.godot/imported/stone_corlor.png-89e2fe85670f0311cbb5c25fc06e2ec8.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyflxrmy21sis"
 path.s3tc="res://.godot/imported/titulo.png-185b85abe0d00693996d13e664c11ae9.s3tc.ctex"
+path.etc2="res://.godot/imported/titulo.png-185b85abe0d00693996d13e664c11ae9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/titulo.png"
-dest_files=["res://.godot/imported/titulo.png-185b85abe0d00693996d13e664c11ae9.s3tc.ctex"]
+dest_files=["res://.godot/imported/titulo.png-185b85abe0d00693996d13e664c11ae9.s3tc.ctex", "res://.godot/imported/titulo.png-185b85abe0d00693996d13e664c11ae9.etc2.ctex"]
 
 [params]
 

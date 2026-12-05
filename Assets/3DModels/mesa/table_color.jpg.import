@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vqou8tj2in1s"
 path.s3tc="res://.godot/imported/table_color.jpg-37f3c45b8eaa3d799054cd66e8e615ff.s3tc.ctex"
+path.etc2="res://.godot/imported/table_color.jpg-37f3c45b8eaa3d799054cd66e8e615ff.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/mesa/table_color.jpg"
-dest_files=["res://.godot/imported/table_color.jpg-37f3c45b8eaa3d799054cd66e8e615ff.s3tc.ctex"]
+dest_files=["res://.godot/imported/table_color.jpg-37f3c45b8eaa3d799054cd66e8e615ff.s3tc.ctex", "res://.godot/imported/table_color.jpg-37f3c45b8eaa3d799054cd66e8e615ff.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcm2qmfaxv6ba"
 path.s3tc="res://.godot/imported/stone_rug.png-4e9140599701be79a1533de4d35ca579.s3tc.ctex"
+path.etc2="res://.godot/imported/stone_rug.png-4e9140599701be79a1533de4d35ca579.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/Menu inicial/stone_rug.png"
-dest_files=["res://.godot/imported/stone_rug.png-4e9140599701be79a1533de4d35ca579.s3tc.ctex"]
+dest_files=["res://.godot/imported/stone_rug.png-4e9140599701be79a1533de4d35ca579.s3tc.ctex", "res://.godot/imported/stone_rug.png-4e9140599701be79a1533de4d35ca579.etc2.ctex"]
 
 [params]
 

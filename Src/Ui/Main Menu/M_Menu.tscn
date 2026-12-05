@@ -286,7 +286,7 @@ texture = ExtResource("6_b0860")
 [node name="Version" type="Label3D" parent="." unique_id=785365161 groups=["optimized"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6229577, 0.21816647, -7.6354795)
 pixel_size = 0.009
-text = "v0.0.1"
+text = "v0.0.2"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1054835557]
 environment = SubResource("Environment_bnncc")

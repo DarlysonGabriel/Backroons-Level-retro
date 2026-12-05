@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5liccwukjrod"
 path.s3tc="res://.godot/imported/elevador_2.png-b633993fe2bec4862073701e81dbd900.s3tc.ctex"
+path.etc2="res://.godot/imported/elevador_2.png-b633993fe2bec4862073701e81dbd900.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/3DModels/Elevador/elevador_2.png"
-dest_files=["res://.godot/imported/elevador_2.png-b633993fe2bec4862073701e81dbd900.s3tc.ctex"]
+dest_files=["res://.godot/imported/elevador_2.png-b633993fe2bec4862073701e81dbd900.s3tc.ctex", "res://.godot/imported/elevador_2.png-b633993fe2bec4862073701e81dbd900.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://brdj15bv3e21v"
 path.s3tc="res://.godot/imported/table_final_map.jpg-b8ce7d4e1f24f0526daf2811fce70d37.s3tc.ctex"
+path.etc2="res://.godot/imported/table_final_map.jpg-b8ce7d4e1f24f0526daf2811fce70d37.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/mesa/table_final_map.jpg"
-dest_files=["res://.godot/imported/table_final_map.jpg-b8ce7d4e1f24f0526daf2811fce70d37.s3tc.ctex"]
+dest_files=["res://.godot/imported/table_final_map.jpg-b8ce7d4e1f24f0526daf2811fce70d37.s3tc.ctex", "res://.godot/imported/table_final_map.jpg-b8ce7d4e1f24f0526daf2811fce70d37.etc2.ctex"]
 
 [params]
 

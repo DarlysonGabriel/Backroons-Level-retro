@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ck5moe5njsgun"
 path.s3tc="res://.godot/imported/table_occlusion_map.jpg-009ca4d76f1d15d333bdf469d8f6db12.s3tc.ctex"
+path.etc2="res://.godot/imported/table_occlusion_map.jpg-009ca4d76f1d15d333bdf469d8f6db12.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/mesa/table_occlusion_map.jpg"
-dest_files=["res://.godot/imported/table_occlusion_map.jpg-009ca4d76f1d15d333bdf469d8f6db12.s3tc.ctex"]
+dest_files=["res://.godot/imported/table_occlusion_map.jpg-009ca4d76f1d15d333bdf469d8f6db12.s3tc.ctex", "res://.godot/imported/table_occlusion_map.jpg-009ca4d76f1d15d333bdf469d8f6db12.etc2.ctex"]
 
 [params]
 

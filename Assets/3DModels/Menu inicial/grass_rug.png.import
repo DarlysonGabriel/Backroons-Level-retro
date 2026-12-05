@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c53slqvj5s3o8"
 path.s3tc="res://.godot/imported/grass_rug.png-63074b3fd7e0b2306f4c2ab037ee9236.s3tc.ctex"
+path.etc2="res://.godot/imported/grass_rug.png-63074b3fd7e0b2306f4c2ab037ee9236.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/Menu inicial/grass_rug.png"
-dest_files=["res://.godot/imported/grass_rug.png-63074b3fd7e0b2306f4c2ab037ee9236.s3tc.ctex"]
+dest_files=["res://.godot/imported/grass_rug.png-63074b3fd7e0b2306f4c2ab037ee9236.s3tc.ctex", "res://.godot/imported/grass_rug.png-63074b3fd7e0b2306f4c2ab037ee9236.etc2.ctex"]
 
 [params]
 

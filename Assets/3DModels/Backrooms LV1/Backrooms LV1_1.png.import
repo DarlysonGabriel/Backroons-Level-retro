@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://tp05yectjilo"
 path.s3tc="res://.godot/imported/Backrooms LV1_1.png-1c84c67c1b8c2e2b29f215db09f284fe.s3tc.ctex"
+path.etc2="res://.godot/imported/Backrooms LV1_1.png-1c84c67c1b8c2e2b29f215db09f284fe.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/3DModels/Backrooms LV1/Backrooms LV1_1.png"
-dest_files=["res://.godot/imported/Backrooms LV1_1.png-1c84c67c1b8c2e2b29f215db09f284fe.s3tc.ctex"]
+dest_files=["res://.godot/imported/Backrooms LV1_1.png-1c84c67c1b8c2e2b29f215db09f284fe.s3tc.ctex", "res://.godot/imported/Backrooms LV1_1.png-1c84c67c1b8c2e2b29f215db09f284fe.etc2.ctex"]
 
 [params]
 
